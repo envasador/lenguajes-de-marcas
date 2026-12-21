@@ -51,6 +51,8 @@ markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.highlight:
       anchor_linenums: true
       pygments_lang_class: true   # añade language-html, etc. (lo usa vista-previa.js)
@@ -71,6 +73,7 @@ nav:
       - UT2 · Introducción a HTML5: apuntes/html5.md
       - UT3 · Introducción a CSS3: apuntes/css3.md
       - Sindicación de contenidos: apuntes/sindicacion.md
+      - UT4 · Introducción a JavaScript: apuntes/introduccion-javascript.md
   - Prácticas:
       - UT2 · Festival de Cortometrajes: practicas/practica-ut2-festival.md
   - Proyectos:
