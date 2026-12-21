@@ -56,7 +56,7 @@ Este curso está diseñado para que adquieras las habilidades necesarias en el m
 
 * [Proyecto 1: De la API a la página](proyectos/aplicacion-web.md)
 * Proyecto 2: Funcionalidades interactivas con JavaScript *(próximamente)*
-* Proyecto 2 · Recuperación del Proyecto 1 *(próximamente)*
+* [Recuperación del RA2: una guía en la web](proyectos/recuperacion-ra2.md)
 * Proyecto 3: Asincronía *(próximamente)*
 
 ## Referencias web generales
