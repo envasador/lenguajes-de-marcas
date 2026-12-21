@@ -1,7 +1,7 @@
 site_name: Lenguajes de Marcas — Apuntes
 site_description: Apuntes y proyectos del módulo Lenguajes de Marcas y Sistemas de Gestión de la Información (DAW)
 site_author: Alejandro Carmona Martos — IES Rafael Alberti
-# site_url: https://<tu-usuario>.github.io/<tu-repo>/   # descomenta y ajusta antes de publicar
+site_url: https://envasador.github.io/lenguajes-de-marcas/
 repo_url: https://github.com/envasador/lenguajes-de-marcas
 repo_name: envasador/lenguajes-de-marcas
 edit_uri: edit/main/docs/
@@ -77,7 +77,9 @@ nav:
   - Prácticas:
       - UT2 · Festival de Cortometrajes: practicas/practica-ut2-festival.md
   - Proyectos:
+      - proyectos/index.md
       - Proyecto 1 · De la API a la página: proyectos/aplicacion-web.md
+      - Recuperación del RA2 · Una guía en la web: proyectos/recuperacion-ra2.md
 
 extra:
   social:
