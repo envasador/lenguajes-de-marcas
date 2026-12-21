@@ -18,7 +18,7 @@ Esto te interesa por un motivo muy práctico: en internet hay muchísimos ejempl
 
 Antes de ver la sintaxis, conviene situar los tres lenguajes.
 
-| | Python | Kotlin | JavaScript |
+| Característica | Python | Kotlin | JavaScript |
 |---|---|---|---|
 | Tipado | Dinámico y fuerte | Estático y fuerte | Dinámico y débil |
 | ¿Es verboso? | Muy poco | Poco, aunque algo más que Python | Intermedio |

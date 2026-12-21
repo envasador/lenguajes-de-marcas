@@ -28,18 +28,18 @@
 [data-md-color-scheme="slate"] {
   --md-primary-fg-color--light: #333333 !important;
   --md-primary-fg-color--dark: #0a0a0a !important;
-  --md-primary-bg-color--light: rgba(224,224,224,0.7) !important;
+  --md-primary-bg-color--light: rgba(224,224,224,0.8) !important;
   --md-accent-fg-color--transparent: rgba(136,136,136,0.1) !important;
   --md-accent-bg-color: #121212 !important;
   --md-accent-bg-color--light: rgba(18,18,18,0.7) !important;
   --md-primary-fg-color: #1a1a1a !important;
-  --md-primary-bg-color: #121212 !important;
+  --md-primary-bg-color: #e0e0e0 !important;
   --md-accent-fg-color: #888888 !important;
   --md-default-fg-color: #e0e0e0 !important;
   --md-default-bg-color: #121212 !important;
   --md-code-bg-color: #262626 !important;
   --md-code-fg-color: #e0e0e0 !important;
-  --md-typeset-a-color: #a0a0a0 !important;
+  --md-typeset-a-color: #FFB8DE !important;
 }
 
 /* ===== TIPOGRAFÍA ===== */
@@ -644,4 +644,91 @@ html:has(body[data-md-color-scheme="slate"]) {
 
 [data-md-color-scheme="slate"] ::-webkit-scrollbar-thumb:hover {
   background: #666;
+}
+
+/* ===========================================
+   ACCESIBILIDAD (contraste, foco y reflujo)
+   =========================================== */
+
+/* Buscador: texto e iconos oscuros sobre el campo blanco. */
+.md-search__form .md-search__input,
+.md-search__form .md-search__input::placeholder,
+.md-search__form .md-search__icon {
+  color: #1F0318 !important;
+}
+
+[data-md-color-scheme="slate"] .md-search__form .md-search__input,
+[data-md-color-scheme="slate"] .md-search__form .md-search__input::placeholder,
+[data-md-color-scheme="slate"] .md-search__form .md-search__icon {
+  color: #e0e0e0 !important;
+}
+
+/* Pestañas de navegación: sin la transparencia de Material. */
+.md-tabs__link {
+  opacity: 1 !important;
+}
+
+[data-md-color-scheme="slate"] .md-tabs__link:not(.md-tabs__link--active):not(:hover) {
+  color: #b8b8b8 !important;
+}
+
+/* Pie de página. */
+.md-footer .md-copyright,
+.md-footer .md-typeset a:link,
+.md-footer .md-typeset a:visited {
+  color: #c9c3cc !important;
+}
+
+.md-footer .md-typeset a:link {
+  text-decoration: underline !important;
+}
+
+/* Enlaces en modo oscuro: rosa, para distinguirlos del texto. */
+[data-md-color-scheme="slate"] .md-typeset a,
+[data-md-color-scheme="slate"] .md-typeset a:link {
+  color: #FFB8DE !important;
+  border-bottom-color: #FFB8DE !important;
+}
+
+/* Botones con fondo rosa (p. ej. "Descargar presentación"). */
+[data-md-color-scheme="slate"] .md-typeset a[style*="background:#FFB8DE"] {
+  color: #1F0318 !important;
+}
+
+.md-typeset .md-button--primary:hover {
+  color: #1F0318 !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary:hover {
+  color: #ffffff !important;
+}
+
+/* Las direcciones largas no desbordan la pantalla del móvil. */
+.md-typeset a {
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset a[style*="white-space:nowrap"] {
+    white-space: normal !important;
+  }
+}
+
+/* Foco del teclado bien visible. */
+a:focus-visible,
+button:focus-visible,
+label:focus-visible,
+[tabindex]:focus-visible,
+.md-typeset a:focus-visible {
+  outline: 3px solid #382A40 !important;
+  outline-offset: 2px;
+}
+
+[data-md-color-scheme="slate"] :focus-visible,
+[data-md-color-scheme="slate"] .md-typeset a:focus-visible,
+.md-header :focus-visible,
+.md-tabs :focus-visible,
+.md-footer :focus-visible,
+.md-typeset .highlight :focus-visible {
+  outline-color: #FFB8DE !important;
 }
