@@ -1,62 +1,61 @@
 # UT4 Introducción a JavaScript
 
-Con HTML has dicho qué es cada cosa y con CSS cómo se ve. Falta decidir qué pasa: qué ocurre al pulsar un botón, al rellenar un formulario o al llegar datos nuevos. De eso se encarga JavaScript.
+Durante el primer trimestre has construido páginas con HTML, que sirve para decir qué es cada parte del contenido, y les has dado aspecto con CSS. Esas páginas se ven bien, pero no hacen gran cosa: si quieres que al pulsar un botón aparezca algo nuevo, que un formulario avise de un error mientras se escribe o que un catálogo se filtre sin recargar, necesitas un lenguaje de programación que se ejecute en el navegador, y ese lenguaje es JavaScript.
 
-No empiezas de cero. En Programación ya has escrito variables, condicionales, bucles y funciones en Python, y más adelante verás Kotlin. Lo que te falta es aprender cómo se dice todo eso en otro idioma y, sobre todo, dónde ese idioma no se comporta como esperas. Por eso esta unidad va comparando. En esta unidad no vas a tocar todavía la página: el DOM y los eventos llegan en las siguientes.
+La buena noticia es que no empiezas de cero. En Programación ya has trabajado con Python, así que sabes lo que es una variable, un condicional, un bucle o una función, y más adelante vas a aprender Kotlin. Por eso esta unidad no te vuelve a explicar qué es programar. Lo que hace es contarte cómo se escribe en JavaScript lo que ya conoces y detenerse en los sitios donde se comporta de una forma que no esperas, comparando con los otros dos lenguajes cuando eso ayude. La página en sí todavía no la vamos a tocar: eso llega en las siguientes unidades, con el DOM y los eventos.
 
-## Tres lenguajes, tres sitios
+## Qué es JavaScript
+
+JavaScript lo creó Brendan Eich en 1995, mientras trabajaba en Netscape, y la primera versión la tuvo lista en unos diez días. A pesar del nombre, tiene muy poco que ver con Java; llamarlo así fue una decisión comercial para aprovechar la fama que Java tenía en aquel momento.
+
+Se dice que es un **lenguaje de script de cliente** porque el código viaja desde el servidor hasta el equipo de quien visita la página y es su navegador el que lo ejecuta. Hubo otros lenguajes que intentaron ocupar ese lugar, como VBScript o JScript en Internet Explorer, pero han desaparecido. También oirás hablar de **TypeScript**, que es JavaScript con tipos añadidos; el navegador no lo entiende directamente, así que antes de publicarlo hay que convertirlo a JavaScript. Fuera del navegador, JavaScript se usa además en servidores gracias a Node.js.
+
+Para que el mismo código funcione en Firefox, en Chrome y en Safari hace falta una norma común. Esa norma se llama **ECMAScript** y la mantiene la organización Ecma International. Cada navegador trae su propio motor, que implementa lo que dice la norma. La versión que más cambió el lenguaje fue la de 2015, conocida como **ES2015** o ES6, que trajo entre otras cosas `let`, `const`, las funciones flecha y las plantillas de texto. Desde entonces se publica una edición nueva cada año, en junio.
+
+Esto te interesa por un motivo muy práctico: en internet hay muchísimos ejemplos escritos antes de 2015. Si encuentras un tutorial que declara todas las variables con `var`, lo más probable es que sea antiguo, y en este módulo vamos a usar siempre `const` y `let`.
+
+## Cómo tratan los tipos los tres lenguajes
+
+Antes de ver la sintaxis conviene que tengas clara una diferencia de fondo, porque explica buena parte de lo que te va a sorprender después. Un lenguaje tiene **tipado estático** cuando los tipos se comprueban antes de ejecutar el programa, y **tipado dinámico** cuando se comprueban mientras se ejecuta. Aparte de eso, se suele llamar de **tipado fuerte** al que no mezcla tipos distintos por su cuenta y de **tipado débil** al que los convierte sin que se lo pidas. Son dos ideas independientes, como se ve al poner los tres lenguajes juntos.
 
 | | Python | Kotlin | JavaScript |
 |---|---|---|---|
-| Dónde lo vas a ejecutar | En tu equipo, con el intérprete | En la máquina virtual de Java o en Android | En el navegador (y en servidores con Node.js) |
-| Cuándo se comprueban los tipos | Al ejecutar | Al compilar | Al ejecutar |
-| Si mezclas un texto y un número | Suele dar error | Depende del orden, y se sabe al compilar | Convierte uno de los dos y sigue |
-| Cómo se delimita un bloque | Sangría | Llaves | Llaves |
+| Cuándo se comprueban los tipos | Dinámico, al ejecutar | Estático, al compilar | Dinámico, al ejecutar |
+| Conversiones automáticas | Muy pocas (fuerte) | Muy pocas (fuerte) | Muchas (débil) |
+| Escribir el tipo | Opcional y no se comprueba al ejecutar | Obligatorio si no se puede deducir | No se puede |
+| Una variable puede cambiar de tipo | Sí | No | Sí |
+| Números | `int` y `float` | `Int`, `Long`, `Double`, entre otros | `number` y `bigint` |
+| Ausencia de valor | `None` | `null`, solo si el tipo lleva `?` | `null` y `undefined` |
+| Cómo se ejecuta | Con un intérprete | Se compila, normalmente para la máquina virtual de Java | Lo compila sobre la marcha el motor del navegador |
 
-La fila que más te va a afectar es la tercera. JavaScript casi nunca se queja: si le pides algo que no tiene sentido, se inventa una respuesta y continúa. El error aparece más tarde y en otro sitio.
-
-A pesar del nombre, JavaScript no tiene que ver con Java. Lo creó Brendan Eich en Netscape en 1995, en unos diez días, y el nombre fue una decisión comercial.
-
-## Lenguajes de script de cliente y estándares
-
-Un **lenguaje de script de cliente** es el que se ejecuta en el equipo de quien visita la página, dentro del navegador, y no en el servidor. Hoy, en la práctica, ese lenguaje es JavaScript. Hubo otros, como VBScript o JScript en Internet Explorer, que han desaparecido. También oirás hablar de **TypeScript**, que añade tipos a JavaScript: el navegador no lo entiende y hay que convertirlo a JavaScript antes de publicarlo.
-
-La norma que define el lenguaje se llama **ECMAScript** y la mantiene Ecma International. JavaScript es la implementación de esa norma que traen los navegadores. La versión que lo cambió todo es **ES2015** (también llamada ES6), que trajo `let`, `const`, las funciones flecha y las plantillas de texto. Desde entonces sale una edición cada año, en junio.
-
-!!! warning "Cuidado con los tutoriales antiguos"
-
-    Si ves `var` por todas partes, es código anterior a ES2015 o escrito por costumbre. En este módulo se usa `const` y `let`.
+En la práctica, Kotlin te avisa de un error de tipos antes de que el programa arranque, Python te lo dice cuando la ejecución llega a esa línea y JavaScript muchas veces no te lo dice, porque convierte el valor y continúa.
 
 ## Dónde escribir tu código
 
-### La consola
-
-Abre las herramientas de desarrollo con `F12` y ve a la pestaña **Consola**. Funciona como el intérprete interactivo de Python: escribes una línea, pulsas `Enter` y ves el resultado. Es el sitio para probar todo lo que viene a continuación.
+El sitio más rápido para probar cosas es la consola del navegador. Abre las herramientas de desarrollo con `F12`, ve a la pestaña **Consola** y verás que funciona como el intérprete interactivo de Python: escribes una línea, pulsas `Enter` y aparece el resultado. Para mostrar algo desde un programa se usa `console.log()`, que hace el papel de `print()` en Python y de `println()` en Kotlin.
 
 ```javascript
-console.log("Hola");            // como print() en Python y println() en Kotlin
-console.table(["sol", "mar"]);  // muestra listas y objetos en forma de tabla
+console.log("Hola");
+console.table(["sol", "mar"]); // muestra listas y objetos en forma de tabla
 ```
 
-### Un fichero enlazado desde HTML
-
-En tus proyectos el código va en un fichero aparte, igual que el CSS, y se enlaza desde el `<head>`:
+La consola está bien para experimentar, pero lo que escribes en ella se pierde al recargar. En tus proyectos el código irá en un fichero aparte, igual que hiciste con el CSS, enlazado desde el `<head>` del documento.
 
 ```html
 <script src="js/main.js" defer></script>
 ```
 
-El atributo `defer` que viste en la UT2 hace que el fichero se ejecute cuando el navegador ya ha leído todo el documento. La primera línea de `main.js` debe ser esta:
+El atributo `defer`, que ya apareció en la UT2, le dice al navegador que descargue el fichero mientras sigue leyendo el HTML y que no lo ejecute hasta haber terminado, de manera que cuando tu código empiece a funcionar la página ya estará construida. Al principio de ese fichero vas a escribir siempre la siguiente línea:
 
 ```javascript
 "use strict";
 ```
 
-El modo estricto convierte en errores algunos descuidos que de otra forma pasarían en silencio, como usar una variable que no has declarado.
+Con ella activas el modo estricto. JavaScript es muy permisivo por razones históricas y deja pasar descuidos que luego cuesta mucho localizar, como dar valor a una variable que nunca has declarado porque te has equivocado en una letra. En modo estricto ese descuido se convierte en un error y te enteras en el momento.
 
 ## La forma del código
 
-El mismo programa en los tres lenguajes:
+Antes de entrar en detalles, mira el mismo programa escrito en los tres lenguajes. Recorre una lista de notas y dice cuáles están aprobadas.
 
 === "Python"
 
@@ -100,45 +99,37 @@ El mismo programa en los tres lenguajes:
     }
     ```
 
-Los bloques van entre llaves y la condición entre paréntesis. La sangría ya no significa nada para el ordenador, pero sigue siendo obligatoria para quien lee. Cada instrucción termina en punto y coma: JavaScript intenta ponerlo por ti si te lo dejas, y no siempre acierta, así que escríbelo. Los nombres se escriben en `camelCase` (`precioFinal`), como en Kotlin, y no con guiones bajos como en Python.
+Lo primero que salta a la vista es que los bloques van entre llaves, como en Kotlin, y que la condición del `if` va entre paréntesis. La sangría deja de tener significado para el ordenador, aunque tienes que seguir cuidándola porque quien lee tu código sí la necesita. Las instrucciones terminan en punto y coma. Si te lo dejas, JavaScript intenta ponerlo por su cuenta, pero no siempre lo coloca donde tú pensabas, así que es mejor escribirlo. Y los nombres se escriben en `camelCase`, por ejemplo `precioFinal`, en lugar de separar las palabras con guiones bajos como hacías en Python.
 
-## Variables
+## Variables y constantes
 
-En Python creas una variable al darle un valor. Aquí, como en Kotlin, tienes que declararla y decidir si va a poder cambiar.
+En Python una variable nace en el momento en que le das un valor. En JavaScript, igual que en Kotlin, primero hay que declararla y decidir si va a poder cambiar. Con `const` declaras un nombre que no se puede reasignar, como el `val` de Kotlin, y con `let` uno que sí.
 
-| Idea | Python | Kotlin | JavaScript |
-|---|---|---|---|
-| No se puede reasignar | Por convenio, `IVA = 0.21` | `val iva = 0.21` | `const iva = 0.21;` |
-| Se puede reasignar | `total = 0` | `var total = 0` | `let total = 0;` |
+```javascript
+const iva = 0.21;
+let total = 0;
 
-Usa `const` siempre y cambia a `let` solo cuando vayas a reasignar. Ojo con el nombre `var`: existe en JavaScript, pero no es el `var` de Kotlin que te interesa; se salta los bloques y permite declarar dos veces lo mismo.
+total = 100 * (1 + iva); // correcto
+iva = 0.10;              // TypeError
+```
 
-`const` impide reasignar la variable, no modificar lo que contiene. Pasa igual con un `val` que apunta a una lista mutable:
+La costumbre que te conviene adquirir es escribir `const` siempre y cambiarlo por `let` únicamente cuando veas que necesitas reasignar. Así, al leer un programa, un `let` avisa de que ese valor va a cambiar más adelante. También existe `var`, pero no lo confundas con el de Kotlin: es la forma antigua de declarar, se salta los límites de los bloques y permite declarar dos veces el mismo nombre sin protestar.
+
+Hay un matiz que suele despistar. Lo que `const` impide es que el nombre pase a apuntar a otra cosa, pero si lo que guarda es una lista o un objeto, su contenido se puede modificar.
 
 ```javascript
 const modulos = ["LMSGI"];
-modulos.push("Programación"); // correcto: la lista es la misma
-modulos = [];                 // TypeError: no puedes cambiar a qué apunta
+modulos.push("Programación"); // correcto: la lista sigue siendo la misma
+modulos = [];                 // TypeError
 ```
 
 ## Tipos de datos
 
-Los tipos van con el valor, no con la variable, como en Python. Con `typeof` preguntas cuál es.
+Como en Python, el tipo lo tiene el valor y no la variable, y si quieres saber cuál es puedes preguntarlo con `typeof`. Los textos son de tipo `"string"` y los valores `true` y `false`, que aquí se escriben en minúscula, son de tipo `"boolean"`. Con los números hay una diferencia importante: no existen los enteros por un lado y los decimales por otro, todo es `"number"`. Por eso `7 / 2` da `3.5`, y cuando quieras quedarte con la parte entera, lo que en Python hacías con `//`, tendrás que escribir `Math.trunc(7 / 2)`.
 
-| Valor | Python | Kotlin | `typeof` en JavaScript |
-|---|---|---|---|
-| `"Cádiz"` | `str` | `String` | `"string"` |
-| `42` y `3.5` | `int` y `float` | `Int` y `Double` | `"number"` los dos |
-| Verdadero o falso | `True`, `False` | `true`, `false` | `"boolean"` |
-| Sin valor | `None` | `null` | `null` y `undefined` |
+Para representar la ausencia de valor hay dos palabras. `undefined` es lo que te encuentras cuando nadie ha puesto nada, por ejemplo en una variable que has declarado sin darle valor, mientras que `null` es un vacío que escribes tú a propósito, como el `None` de Python. Si preguntas por `typeof null` te responderá `"object"`. Es un fallo de la primera versión del lenguaje que no se ha corregido porque muchas páginas dejarían de funcionar.
 
-No hay enteros y decimales por separado, así que `7 / 2` da `3.5`. Si quieres la parte entera, como con `//` en Python, usa `Math.trunc(7 / 2)`.
-
-Hay dos formas de decir "nada". `undefined` es lo que hay cuando nadie ha puesto un valor; `null` es un vacío que pones tú a propósito. Y `typeof null` responde `"object"`, un error de 1995 que no se puede corregir sin romper media web.
-
-### Textos
-
-Las plantillas van entre acentos graves y hacen lo mismo que las *f-strings* de Python:
+Los textos se pueden escribir entre comillas simples o dobles. Si los escribes entre acentos graves tienes una plantilla, que funciona como las *f-strings* de Python y te deja meter expresiones dentro con `${ }`.
 
 ```javascript
 const nombre = "Lucía";
@@ -146,59 +137,49 @@ const faltas = 2;
 console.log(`${nombre} lleva ${faltas} faltas`);
 ```
 
-### Conversiones que no has pedido
+### Las conversiones automáticas
 
-Aquí está la primera gran trampa:
+Cuando mezclas un número y un texto, Python se detiene y te da un error. Kotlin te obliga a resolverlo antes de ejecutar, salvo cuando empiezas la suma por un texto. JavaScript, en cambio, convierte uno de los dos por su cuenta y sigue adelante.
 
 ```javascript
-"5" + 1    // "51"  con +, el número se convierte en texto
-"5" - 1    // 4     con -, el texto se convierte en número
-"cinco" * 2 // NaN  "no es un número", pero no hay error
+"5" + 1     // "51", porque con + el número pasa a ser texto
+"5" - 1     // 4, porque con - el texto pasa a ser número
+"cinco" * 2 // NaN
 ```
 
-Python habría detenido el programa en las tres. Cuando un dato venga como texto (todo lo que escribe una persona en un formulario es texto), conviértelo tú con `Number()`.
+El último resultado, `NaN`, significa *Not a Number* y aparece cuando una operación numérica no tiene sentido. Fíjate en que tampoco en ese caso hay un error: el programa continúa con ese valor y el problema se manifiesta más tarde, a veces muy lejos de donde se originó. Ten especial cuidado con los datos que escribe una persona en un formulario, porque llegan siempre como texto. Antes de hacer cuentas con ellos, conviértelos tú con `Number()`.
 
 ## Operadores y comparaciones
 
-Los aritméticos son los que conoces, incluido `**` para las potencias. Además tienes `++` y `--`, que existen en Kotlin pero no en Python. Los lógicos cambian de aspecto:
+Los operadores aritméticos son los que ya conoces, incluido `**` para las potencias. A ellos se suman `++` y `--`, para sumar o restar uno, que Kotlin también tiene y Python no. Los operadores lógicos cambian de aspecto: donde en Python escribías `and`, `or` y `not`, ahora escribes `&&`, `||` y `!`.
 
-| Python | Kotlin y JavaScript |
-|---|---|
-| `and` | `&&` |
-| `or` | `\|\|` |
-| `not` | `!` |
-
-Para comparar usa siempre `===` y `!==`. El doble igual `==` convierte los tipos antes de comparar y da resultados como que `0 == ""` es verdadero. No es el `==` de Python ni el de Kotlin.
+Las comparaciones merecen más atención. JavaScript tiene dos operadores de igualdad. El doble igual, `==`, convierte los tipos antes de comparar, con lo que acaba considerando iguales cosas que no lo son, como `0` y un texto vacío. El triple igual, `===`, compara sin convertir nada. Usa siempre `===` y su contrario `!==`, y ten presente que el `==` de aquí no es el que conoces de Python ni el de Kotlin.
 
 ```javascript
-5 === "5"  // false
-5 == "5"   // true, por eso no lo usamos
+5 === "5" // false
+5 == "5"  // true
 ```
 
-### Qué cuenta como falso
+### Qué se considera falso
 
-Dentro de un `if`, cualquier valor se interpreta como verdadero o falso. En JavaScript son falsos `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` y `NaN`. Todo lo demás es verdadero.
+Cualquier valor puede ir dentro de un `if`, y JavaScript decide si cuenta como verdadero o como falso. Los que cuentan como falsos son `false`, `0`, `-0`, `0n`, el texto vacío, `null`, `undefined` y `NaN`; todos los demás cuentan como verdaderos. Si vienes de Python hay una sorpresa esperándote, porque allí una lista vacía es falsa y aquí tanto `[]` como `{}` son verdaderos. Para saber si una lista está vacía tienes que preguntar por su longitud, con `lista.length === 0`.
 
-!!! warning "La diferencia con Python"
+### Cuando un valor puede faltar
 
-    Una lista vacía en Python es falsa. En JavaScript, `[]` y `{}` son **verdaderos**. Para saber si una lista está vacía pregunta por `lista.length === 0`.
-
-### Valores que pueden faltar
-
-Los operadores `??` y `?.` te sonarán cuando llegues a Kotlin, porque hacen el papel de `?:` y `?.`:
+Es muy habitual querer leer un dato que quizá no esté. El operador `?.` intenta acceder a una propiedad y, si lo de la izquierda es `null` o `undefined`, devuelve `undefined` en lugar de dar un error. El operador `??` permite indicar un valor de reserva para esos casos. Cuando llegues a Kotlin reconocerás los dos, porque allí existen `?.` y `?:` con la misma intención.
 
 ```javascript
 const alumno = { nombre: "Ana" };
 
-console.log(alumno.tutor?.nombre);              // undefined, sin error
+console.log(alumno.tutor?.nombre);                // undefined
 console.log(alumno.tutor?.nombre ?? "Sin tutor"); // "Sin tutor"
 ```
 
-`??` solo usa el valor de reserva si lo de la izquierda es `null` o `undefined`. `||` lo usa con cualquier valor falso, así que `0 || 10` da `10` y `0 ?? 10` da `0`.
+Verás que mucha gente usa `||` para poner valores de reserva. Funciona de otra manera, porque salta con cualquier valor falso, de modo que `0 || 10` da `10` mientras que `0 ?? 10` da `0`. Si el cero es un dato válido, y en unas faltas de asistencia o en un precio lo es, necesitas `??`.
 
 ## Condicionales y bucles
 
-`if`, `else if` (el `elif` de Python) y `while` funcionan como esperas. Para elegir entre varios valores está `switch`, parecido al `when` de Kotlin y al `match` de Python, con una diferencia: si no escribes `break`, la ejecución sigue en el caso siguiente.
+El `if` ya lo has visto. El `elif` de Python se escribe `else if`, y el bucle `while` funciona como esperas. Cuando hay que elegir entre varios valores concretos de una misma variable puedes usar `switch`, que se parece al `when` de Kotlin y al `match` de Python con una diferencia que da muchos disgustos: si no escribes `break` al final de un caso, la ejecución continúa por el siguiente.
 
 ```javascript
 switch (dia) {
@@ -211,15 +192,17 @@ switch (dia) {
 }
 ```
 
-El bucle `for` tiene dos formas que vas a usar. La clásica, con contador, sustituye a `range()`:
+En el ejemplo se aprovecha precisamente ese comportamiento para que el sábado y el domingo compartan el mismo mensaje.
+
+Para repetir algo un número de veces, donde en Python usabas `range()` aquí se escribe un `for` con tres partes: el valor inicial, la condición para seguir y lo que ocurre al final de cada vuelta.
 
 ```javascript
 for (let i = 0; i < 5; i++) {
-  console.log(i); // 0, 1, 2, 3, 4
+  console.log(i); // del 0 al 4
 }
 ```
 
-Y `for...of` recorre los elementos, como el `for ... in` de Python y de Kotlin. En JavaScript también existe `for...in`, pero recorre las posiciones y propiedades, no los valores. Si vienes de Python es muy fácil equivocarse:
+Para recorrer los elementos de una lista se usa `for...of`, que equivale al `for ... in` de Python y de Kotlin. El problema es que JavaScript también tiene un `for...in` que hace otra cosa, ya que recorre las posiciones y no los valores. Es un error muy fácil de cometer por costumbre.
 
 ```javascript
 const colores = ["rojo", "verde"];
@@ -229,6 +212,8 @@ for (const color in colores) { console.log(color); } // 0, 1
 ```
 
 ## Funciones
+
+Declarar una función se parece bastante a lo que ya sabes, con la palabra `function` en lugar de `def` o `fun`. También puedes dar valores por defecto a los parámetros.
 
 === "Python"
 
@@ -253,48 +238,34 @@ for (const color in colores) { console.log(color); } // 0, 1
     }
     ```
 
-La misma función se puede escribir como **función flecha**, que es como la verás casi siempre cuando se pasa a otra función:
+Hay una segunda forma de escribirlas, la **función flecha**, que vas a encontrar continuamente, sobre todo cuando una función se le pasa a otra como argumento. Si el cuerpo es una sola expresión puedes prescindir de las llaves y del `return`; en cuanto pones llaves, el `return` vuelve a ser necesario.
 
 ```javascript
 const precioFinal = (base, iva = 0.21) => base * (1 + iva);
 ```
 
-Si el cuerpo es una sola expresión, no hacen falta llaves ni `return`. Si pones llaves, el `return` vuelve a ser obligatorio.
-
-JavaScript no comprueba cuántos argumentos le pasas. Si faltan, valen `undefined`; si sobran, se ignoran. Una llamada como `precioFinal()` no da error: devuelve `NaN`.
+Otra cosa que conviene saber es que JavaScript no comprueba cuántos argumentos le pasas a una función. Los que sobran se ignoran y los que faltan valen `undefined`, así que llamar a `precioFinal()` sin nada no produce un error, sino que devuelve `NaN`.
 
 ## Arrays
 
-Son las listas de Python. Los índices empiezan en 0.
+Lo que en Python llamabas lista aquí se llama *array*. Se escribe entre corchetes y las posiciones empiezan en cero. Para saber cuántos elementos tiene se consulta la propiedad `length`, con `push()` añades uno al final y con `pop()` quitas el último. Puedes comprobar si contiene un valor con `includes()` y obtener el último con `at(-1)`. Si pides una posición que no existe no salta ninguna excepción, simplemente recibes `undefined`.
 
-| Quiero | Python | JavaScript |
-|---|---|---|
-| Saber cuántos hay | `len(lista)` | `lista.length` |
-| Añadir al final | `lista.append(x)` | `lista.push(x)` |
-| Quitar el último | `lista.pop()` | `lista.pop()` |
-| Ver si contiene algo | `x in lista` | `lista.includes(x)` |
-| El último elemento | `lista[-1]` | `lista.at(-1)` |
-
-Si pides una posición que no existe no hay excepción: recibes `undefined`.
-
-En lugar de las comprensiones de listas de Python se usan métodos que reciben una función, igual que en Kotlin:
+En Python transformabas y filtrabas listas con comprensiones. En JavaScript, como en Kotlin, se hace con métodos que reciben una función y la aplican a cada elemento: `filter()` se queda con los que cumplen una condición, `map()` crea un array nuevo transformando cada uno, `find()` devuelve el primero que la cumple y `reduce()` va acumulando hasta obtener un único resultado.
 
 ```javascript
 const notas = [4, 7, 9];
 
-const aprobadas = notas.filter((nota) => nota >= 5);  // [7, 9]
-const subidas = notas.map((nota) => nota + 1);        // [5, 8, 10]
-const primera = notas.find((nota) => nota > 5);       // 7
+const aprobadas = notas.filter((nota) => nota >= 5);         // [7, 9]
+const subidas = notas.map((nota) => nota + 1);               // [5, 8, 10]
+const primera = notas.find((nota) => nota > 5);              // 7
 const suma = notas.reduce((total, nota) => total + nota, 0); // 20
 ```
 
-!!! warning "`sort()` ordena como si fueran textos"
-
-    `[10, 9, 1].sort()` devuelve `[1, 10, 9]`. Para ordenar números tienes que decirle cómo comparar: `notas.sort((a, b) => a - b)`. Además, modifica el array original.
+Con `sort()` hay que andarse con ojo. Si no le indicas cómo comparar, convierte los elementos en texto y los ordena alfabéticamente, de manera que `[10, 9, 1].sort()` devuelve `[1, 10, 9]`. Para ordenar números hay que pasarle una función, como en `notas.sort((a, b) => a - b)`. Además, `sort()` modifica el array original, así que si quieres conservarlo tienes que hacer antes una copia.
 
 ## Objetos
 
-Un objeto agrupa datos con nombre. Se parece a un diccionario de Python, pero no necesitas comillas en las claves y puedes acceder con un punto. No tienes que definir una clase antes, como harías con una `data class` de Kotlin.
+Un objeto sirve para agrupar bajo un mismo nombre varios datos relacionados. Se parece a un diccionario de Python, aunque las claves no necesitan comillas y se puede acceder a ellas con un punto. A diferencia de lo que harás en Kotlin con una `data class`, no hace falta definir ninguna clase antes de crearlo.
 
 ```javascript
 const corto = {
@@ -308,38 +279,28 @@ console.log(corto["minutos"]);
 corto.premiado = true; // se pueden añadir propiedades en cualquier momento
 ```
 
-Con la **desestructuración** sacas varias propiedades a la vez, y con el operador `...` copias un objeto o un array cambiando lo que necesites:
+Dos sintaxis te van a ahorrar mucho código. La **desestructuración** permite sacar varias propiedades a variables de una sola vez, y los tres puntos, `...`, copian el contenido de un objeto o de un array dentro de otro, con la posibilidad de cambiar algún valor por el camino.
 
 ```javascript
 const { titulo, minutos } = corto;
 const version = { ...corto, minutos: 12 };
 ```
 
-Cuando un objeto viaja por la red lo hace como texto en formato **JSON**. `JSON.stringify(corto)` lo convierte en texto y `JSON.parse(texto)` lo devuelve a objeto, como `json.dumps` y `json.loads` en Python. Los usarás a fondo en las unidades de datos.
+Cuando un objeto tiene que viajar por la red o guardarse, se convierte en texto con formato **JSON** mediante `JSON.stringify()`, y `JSON.parse()` hace el camino contrario. Son los equivalentes de `json.dumps` y `json.loads` en Python, y los vas a usar a fondo en las unidades dedicadas a los datos.
 
 ## Cuando algo falla
 
-La consola te dice el tipo de error, un mensaje y la línea. Léelo entero antes de cambiar nada.
+Vas a ver muchos errores en la consola, y es completamente normal. Cada uno indica su tipo, un mensaje y la línea donde se ha producido, así que léelo entero antes de cambiar nada. Un `SyntaxError` quiere decir que hay algo mal escrito, como una llave o una comilla sin cerrar, y en ese caso no se ejecuta ni una línea del fichero. Un `ReferenceError` aparece cuando usas un nombre que no existe, casi siempre por una errata. Un `TypeError` indica que has intentado hacer con un valor algo que no admite, y el caso más frecuente es leer una propiedad de `undefined`.
 
-| Error | Qué suele significar |
-|---|---|
-| `SyntaxError` | Falta una llave, un paréntesis o una comilla. No se ejecuta nada del fichero |
-| `ReferenceError` | Has usado un nombre que no existe, casi siempre una errata |
-| `TypeError` | Has intentado algo que ese valor no permite, como leer una propiedad de `undefined` |
-
-Para ver qué pasa paso a paso, abre la pestaña **Depurador** (*Sources* en Chrome), pulsa en el número de una línea para poner un punto de ruptura y recarga. El programa se detendrá ahí y podrás ver cuánto vale cada variable.
+Cuando no hay ningún error pero el resultado no es el que esperabas, abre la pestaña **Depurador** (en Chrome se llama *Sources*), haz clic en el número de una línea para poner un punto de ruptura y recarga la página. El programa se detendrá en esa línea y podrás avanzar paso a paso viendo cuánto vale cada variable.
 
 ## Practica en la consola
 
-Antes de ejecutar cada línea del primer ejercicio, escribe en un papel lo que crees que va a salir.
-
-1. Predice el resultado de `"3" + 4 + 5`, `3 + 4 + "5"`, `Boolean("0")`, `Boolean([])`, `null ?? 0` y `typeof []`. Explica los que hayas fallado.
-2. Elige un programa que hayas hecho en Python este curso, con al menos un bucle y una función, y pásalo a JavaScript en un fichero enlazado a una página. No debe haber errores en la consola.
-3. A partir de un array de cinco películas, cada una con título, año y nota, muestra por consola: los títulos de las que tienen más de un 7, la nota media y la lista ordenada de la más antigua a la más reciente sin modificar la original.
-4. Escribe una función que reciba el texto que escribiría una persona en un campo "edad" y devuelva si es mayor de edad. Decide qué responde si el texto está vacío o no es un número.
+1. Antes de ejecutar nada, escribe en un papel lo que crees que dará cada una de estas expresiones: `"3" + 4 + 5`, `3 + 4 + "5"`, `Boolean("0")`, `Boolean([])`, `null ?? 0` y `typeof []`. Después compruébalas y explica las que hayas fallado.
+2. Elige un programa que hayas hecho en Python este curso, con al menos un bucle y una función, y pásalo a JavaScript en un fichero enlazado a una página. No debe quedar ningún error en la consola.
+3. Crea un array con cinco películas, cada una con su título, año y nota. Muestra los títulos de las que tienen más de un 7, la nota media y la lista ordenada de la más antigua a la más reciente sin modificar la original.
+4. Escribe una función que reciba lo que una persona ha escrito en un campo "edad" y diga si es mayor de edad. Decide qué debe responder si el texto está vacío o no es un número.
 
 ## Para seguir
 
-- [Lenguaje JS, de Manz](https://lenguajejs.com/)
-- [Fundamentos de JavaScript en javascript.info](https://es.javascript.info/first-steps)
-- [Guía de JavaScript en MDN](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide)
+Si quieres otra explicación de lo mismo, tienes [Lenguaje JS, de Manz](https://lenguajejs.com/), los [fundamentos de javascript.info](https://es.javascript.info/first-steps) y la [guía de JavaScript de MDN](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide).
