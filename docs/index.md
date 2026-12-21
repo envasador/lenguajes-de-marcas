@@ -31,11 +31,12 @@ Este curso está diseñado para que adquieras las habilidades necesarias en el m
 ### HTML y CSS
 
 * [Unidad 2: HTML5](apuntes/html5.md)
-* Unidad 3: CSS3 *(próximamente)*
+* [Unidad 3: CSS3](apuntes/css3.md)
+* [Sindicación de contenidos (RSS y Atom)](apuntes/sindicacion.md)
 
 ### JavaScript (DOM y eventos)
 
-* Unidad 4: Introducción a JavaScript *(próximamente)*
+* [Unidad 4: Introducción a JavaScript](apuntes/introduccion-javascript.md)
 * Unidad 4.1: Manipulación del DOM y eventos *(próximamente)*
 
 ### XML, JSON y asincronía
@@ -47,9 +48,13 @@ Este curso está diseñado para que adquieras las habilidades necesarias en el m
 * Unidad 5.4: Persistencia, caché y almacenamiento en la nube *(próximamente)*
 * Unidad 5.5: Transformación de documentos con JavaScript *(próximamente)*
 
+### Prácticas
+
+* [Práctica UT2: Festival de Cortometrajes](practicas/practica-ut2-festival.md)
+
 ### Proyectos
 
-* Proyecto 1: Desarrollo de una aplicación web *(próximamente)*
+* [Proyecto 1: De la API a la página](proyectos/aplicacion-web.md)
 * Proyecto 2: Funcionalidades interactivas con JavaScript *(próximamente)*
 * Proyecto 2 · Recuperación del Proyecto 1 *(próximamente)*
 * Proyecto 3: Asincronía *(próximamente)*
