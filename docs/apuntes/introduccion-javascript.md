@@ -14,21 +14,20 @@ Para que el mismo código funcione en Firefox, en Chrome y en Safari hace falta 
 
 Esto te interesa por un motivo muy práctico: en internet hay muchísimos ejemplos escritos antes de 2015. Si encuentras un tutorial que declara todas las variables con `var`, lo más probable es que sea antiguo, y en este módulo vamos a usar siempre `const` y `let`.
 
-## Cómo tratan los tipos los tres lenguajes
+## Python, Kotlin y JavaScript de un vistazo
 
-Antes de ver la sintaxis conviene que tengas clara una diferencia de fondo, porque explica buena parte de lo que te va a sorprender después. Un lenguaje tiene **tipado estático** cuando los tipos se comprueban antes de ejecutar el programa, y **tipado dinámico** cuando se comprueban mientras se ejecuta. Aparte de eso, se suele llamar de **tipado fuerte** al que no mezcla tipos distintos por su cuenta y de **tipado débil** al que los convierte sin que se lo pidas. Son dos ideas independientes, como se ve al poner los tres lenguajes juntos.
+Antes de ver la sintaxis, conviene situar los tres lenguajes.
 
 | | Python | Kotlin | JavaScript |
 |---|---|---|---|
-| Cuándo se comprueban los tipos | Dinámico, al ejecutar | Estático, al compilar | Dinámico, al ejecutar |
-| Conversiones automáticas | Muy pocas (fuerte) | Muy pocas (fuerte) | Muchas (débil) |
-| Escribir el tipo | Opcional y no se comprueba al ejecutar | Obligatorio si no se puede deducir | No se puede |
-| Una variable puede cambiar de tipo | Sí | No | Sí |
-| Números | `int` y `float` | `Int`, `Long`, `Double`, entre otros | `number` y `bigint` |
-| Ausencia de valor | `None` | `null`, solo si el tipo lleva `?` | `null` y `undefined` |
-| Cómo se ejecuta | Con un intérprete | Se compila, normalmente para la máquina virtual de Java | Lo compila sobre la marcha el motor del navegador |
+| Tipado | Dinámico y fuerte | Estático y fuerte | Dinámico y débil |
+| ¿Es verboso? | Muy poco | Poco, aunque algo más que Python | Intermedio |
+| Cómo se marcan los bloques | Con sangría | Con llaves | Con llaves |
+| ¿Se compila? | No, se interpreta | Sí | No tienes que compilarlo |
+| Dónde se ejecuta | Con el intérprete de Python | Normalmente en la máquina virtual de Java o en Android | En el navegador y en Node.js |
+| Para qué se usa sobre todo | Datos, inteligencia artificial, automatización y servidores | Aplicaciones Android y servidores | Páginas web interactivas y servidores |
 
-En la práctica, Kotlin te avisa de un error de tipos antes de que el programa arranque, Python te lo dice cuando la ejecución llega a esa línea y JavaScript muchas veces no te lo dice, porque convierte el valor y continúa.
+Que el tipado sea **estático** significa que los tipos se revisan antes de ejecutar el programa, así que muchos errores salen al compilar. Con un tipado **dinámico** se revisan mientras el programa funciona. Además, se llama **fuerte** al que apenas mezcla tipos por su cuenta y **débil** al que los convierte sin avisar, como hace JavaScript, que por eso a veces no muestra enseguida el fallo. Y decimos que un lenguaje es **verboso** cuando obliga a escribir mucho para expresar algo sencillo.
 
 ## Dónde escribir tu código
 
